@@ -1,7 +1,8 @@
 #include <stdio.h>
 #include <string.h>
 
-struct Employee {
+struct Employee
+{
     char name[100];
     int employid;
     char department[100];
@@ -9,45 +10,35 @@ struct Employee {
     int salary;
 };
 
-void clearBuffer() {
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF);
-}
+int main()
+{
+    struct Employee emp;
 
-void input(struct Employee *e) {
     printf("Enter the Name of the Employee:\n");
-    fgets(e->name, sizeof(e->name), stdin);
-    e->name[strcspn(e->name, "\n")] = '\0';
+    fgets(emp.name, 100, stdin);
+    emp.name[strcspn(emp.name, "\n")] = '\0';
 
     printf("Enter the Employee ID:\n");
-    scanf("%d", &e->employid);
-    clearBuffer();
+    scanf("%d", &emp.employid);
+    getchar();
 
     printf("Enter the Name of the Department:\n");
-    fgets(e->department, sizeof(e->department), stdin);
-    e->department[strcspn(e->department, "\n")] = '\0';
+    fgets(emp.department, 100, stdin);
+    emp.department[strcspn(emp.department, "\n")] = '\0';
 
     printf("Enter the Working Hours of the Employee:\n");
-    scanf("%d", &e->workinghours);
-    clearBuffer();
+    scanf("%d", &emp.workinghours);
 
     printf("Enter the Salary of the Employee:\n");
-    scanf("%d", &e->salary);
-    clearBuffer();
-}
+    scanf("%d", &emp.salary);
 
-void display(const struct Employee *e) {
-    printf("************EMPLOYEE DETAILS*************\n");
-    printf("The Name of the Employee is: %s\n", e->name);
-    printf("The Employee ID of the Employee is: %d\n", e->employid);
-    printf("The Department of the Employee is: %s\n", e->department);
-    printf("The Working Hours of the Employee is: %d\n", e->workinghours);
-    printf("The Salary of the Employee is: %d\n", e->salary);
-}
+    printf("\n************ EMPLOYEE DETAILS *************\n");
 
-int main() {
-    struct Employee emp;
-    input(&emp);
-    display(&emp);
+    printf("The Name of the Employee is: %s\n", emp.name);
+    printf("The Employee ID is: %d\n", emp.employid);
+    printf("The Department is: %s\n", emp.department);
+    printf("The Working Hours are: %d\n", emp.workinghours);
+    printf("The Salary is: %d\n", emp.salary);
+
     return 0;
 }
